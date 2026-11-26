@@ -153,7 +153,7 @@ type ConnectorEndpoint =
       magnet: 'TOP' | 'LEFT' | 'BOTTOM' | 'RIGHT' };
 ```
 
-⚠️ 连线**只有几何/样式，不带交互**：`connector.reactions` 不存在。跳转/浮层等动作走**起点节点**的 `node.reactions`（见 SKILL.md 第 15 节）。UI 里拉一条线会同时生成 CONNECTOR + 起点节点上的 reaction，插件侧要自己分别创建。
+⚠️ 连线**只有几何/样式，不带交互**：`connector.reactions` 不存在。跳转/浮层等动作走**起点节点**的 `node.reactions`（见 references/devmode-codegen.md 第 15 节「原型交互类型」）。UI 里拉一条线会同时生成 CONNECTOR + 起点节点上的 reaction，插件侧要自己分别创建。
 
 ## 注意事项
 

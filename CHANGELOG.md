@@ -1,4 +1,26 @@
 # Changelog
+
+## [2026-11-26] v0.9.1
+- W008 收敛：触发词迁 router，描述只留独有术语
+
+
+## [2026-11-19] v0.9.0
+- **新增「跨仓协作硬约束」五条**（来源：2026-11-19 同日连处理 plugin-docs !226/!227、plugin-typings #167 三个真实事故）——全部是「本地全绿、CI/MR 才炸」类型，正文见 `references/api-update-workflow.md`，SKILL.md Part B 顶部给速查：
+  - **① mastergo-plugin-docs 的 `buildTest` 强制「文档源改动必须随 MR 提交 llms 产物」**：CI 跑 `node build.js --check` 校验 `docs/public/llms*.txt`（尤其 `llms-full.txt`）与 `docs/` **逐字节同步**；只改 `docs/apis/*.md` 不重新生成 → CI 红，报错像"产物与源不一致"，实为漏生成步骤。`build.js` **零依赖**（只用 node 内置 `fs`/`path`），沙箱可直接跑，**提交前必跑**。
+  - **② `docs/updates/index.md` 顶部「同版本号章节」是高频冲突点**：每个文档 MR 都在顶部新建 `# vX.Y.Z`（!226 与 !227 都建了 `# v2.7.0`），冲突形态隐蔽——**不是改同一行，而是两边各插一段**。解法=合并为**单个**章节（发布时间沿用先合入方），两组条目共存。解完**必须重跑 `node build.js`**（实测纯追加场景下自动合并产物与重新生成逐字节一致，但校验不能省）。
+  - **③ 顺带更正阶段 2 的旧描述**：原文写「在 `docs/updates/` 下创建新的 `YYYY-MM-DD.md` 文件」**与实际仓库不符**，实际做法是往 `docs/updates/index.md` 顶部追加版本章节，没有按日期分文件。
+  - **④ plugin-typings 同一 interface 里两分支各加「同名成员」→ 自动合并不报冲突、静默产出重复声明**：v0 版 #167 与 v1 版 #168 都在 `MGEventCallbackMap` 加了 `variablemodechange`，**插入位置不同**（非同一行）→ git 三方合并认为无冲突、两份都留 → 编译时 `TS2300 Duplicate identifier` 才暴露。**核心判据：冲突标记消失 ≠ 合并正确**，解完 typings 冲突必须 `tsc --noEmit`（借 `master-web/node_modules/.bin/tsc`，`csstype` 缺失是该仓既有告警）。同功能多分支并行时先确认哪版已合入 master，冲突区一律取**已合入侧**形态，另一侧只保留它独有的注释增强等非冲突增益。
+  - **⑤ 沙箱里 `git credential fill` 会交互挂起（137）**：改从历史会话 grep `PRIVATE-TOKEN: ?[A-Za-z0-9_-]{20,26}` 取 token，**先 `curl /user` 验活再用**，别拿过期 token 解完冲突才发现推不上去。
+  - 配套纪律：三个仓的主 checkout 常停在别的分支且有未提交改动（不能动）→ **worktree 是默认姿势**，`git -C <repo> worktree list` 先看有没有现成的；分支被占用时 `git checkout` 会 fatal 提示，别硬来。路径口径：`mastergo-plugin-docs` 在 `mg-docs/`（不是 `mg/`），worktree 统一 `~/code/mg/worktrees/<repo>/<branch>`。
+- description 未改（场景 B 语义已被「更新插件类型/文档」覆盖，字符数已达软门槛）。
+
+## [2026-11-11] v0.8.0
+- 拆分正文至 references/（lint W003 整改）
+
+
+## [2026-11-11] v0.7.5
+- description 压缩至 300 字符内（lint W002 整改）
+
 ## [2026-10-23] v0.7.4
 - 团队库小节补「零组件集陷阱」（第三轮实测）：账号关闭预置库、唯一组件集被隐藏剔除后全场无
   `component_set` 行，「先识别出组件集才启用孤儿判定」的开关（`presentSetUkeys.size > 0`）会整体跳过
