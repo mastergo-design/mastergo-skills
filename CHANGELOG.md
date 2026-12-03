@@ -1,5 +1,8 @@
 # Changelog
 
+## [2026-12-02] v0.10.0
+- 常见陷阱表新增一行：**判顶层节点不能用 `getRootNodeById(id) === null`** —— 该函数只有 id 不存在时才返回 null，顶层节点的「顶级父图层」是它**自身**（`masterstructrue bind_extension.cpp` 实现如此；e2e 用例 `getRootNodeById对顶层节点返回自身` + `host-contracts.md` A1 均已实证）。按旧文档写 `if (root === null)` 判顶层**永远不成立**。正确写法 `getRootNodeById(id).id === id`。来源：mastergo-plugin-docs MR !231（2026-12-02 已合 master）。
+
 ## [2026-11-26] v0.9.1
 - W008 收敛：触发词迁 router，描述只留独有术语
 

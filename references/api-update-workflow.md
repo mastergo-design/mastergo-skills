@@ -61,6 +61,7 @@ export MG_DOCS_ROOT=~/code/mg/mg-docs
 - 遵循 `plugin.d.ts` 中已有的代码风格和 JSDoc 注释格式
 - 新增类型放在相关的 `interface`/`namespace` 中，不要随意新建顶层声明
 - 废弃的类型/方法标记 `@deprecated`，并注明替代方案
+  （**完整三步流程见 `mastergo-plugin-api` §0′**：先标 `@deprecated`+替代方案 → 文档公告 → 保留一个 minor 周期后下个大版本移除；禁止直接删除）
 - 所有对外暴露的 API 必须有 JSDoc 注释
 
 #### 发布 beta 版本
@@ -107,6 +108,7 @@ cd $MG_DOCS_ROOT/plugin-typings && yarn release
    - 新增 API：添加对应的标题、描述、类型签名、代码示例
    - 修改 API：更新类型签名和描述
    - 废弃 API：标记 `@deprecated` 或添加废弃提示
+     （同上，完整流程见 `mastergo-plugin-api` §0′——标 deprecated 只是第一步，不得与删除同版进行）
 3. **更新版本日志**:
    - 在 `docs/updates/` 下创建新的 `YYYY-MM-DD.md` 文件
    - 格式参考已有文件（标题为版本号、发布时间、更新列表）

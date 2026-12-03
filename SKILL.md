@@ -1,7 +1,7 @@
 ---
 name: mastergo-plugin
 description: MasterGo 插件开发与 API 维护一体化 skill。(A) 插件开发：项目结构、mg API 参考、自动布局(flexMode)、组件/样式/团队库/字体/图片、DevMode 代码生成、UI 通信与调试；(B) API 变更同步：按序跨三仓库更新 plugin-typings、mastergo-plugin-docs、master-internal-plugins E2E 单测。
-version: 0.9.1
+version: 0.10.0
 ---
 
 # MasterGo 插件开发与 API 维护
@@ -419,6 +419,7 @@ yarn add @mastergo/plugin-typings
 | 通知位置 | `position: 'BOTTOM'` | `position: 'bottom'`（小写） |
 | 通知加载 | `loading: true` | `isLoading: true` |
 | 超链接 | `text.setRangeSuperLink()` | `text.setRangeHyperlink()`（前者已废弃） |
+| 判顶层节点 | `getRootNodeById(id) === null` | **只有 id 不存在时才返回 null**；顶层节点的「顶级父图层」是它**自身**。要判顶层就 `getRootNodeById(id).id === id`（2026-12-02 文档修正，e2e 用例 `getRootNodeById对顶层节点返回自身` 实证） |
 
 ## 最佳实践
 
