@@ -1,7 +1,7 @@
 ---
 name: mastergo-plugin
 description: MasterGo 插件开发与 API 维护一体化 skill。(A) 插件开发：项目结构、mg API 参考、自动布局(flexMode)、组件/样式/团队库/字体/图片、DevMode 代码生成、UI 通信与调试；(B) API 变更同步：按序跨三仓库更新 plugin-typings、mastergo-plugin-docs、master-internal-plugins E2E 单测。
-version: 0.10.0
+version: 0.10.1
 ---
 
 # MasterGo 插件开发与 API 维护
