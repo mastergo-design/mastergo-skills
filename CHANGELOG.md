@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026-12-06] v0.10.2
+- 场景路由新增 C：插件运行期错误日志（指向 mastergo-plugin-error-logs）
+
+
 ## [2026-12-03] v0.10.1
 - api-update-workflow 废弃提示回链 §0′
 

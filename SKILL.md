@@ -1,7 +1,7 @@
 ---
 name: mastergo-plugin
 description: MasterGo 插件开发与 API 维护一体化 skill。(A) 插件开发：项目结构、mg API 参考、自动布局(flexMode)、组件/样式/团队库/字体/图片、DevMode 代码生成、UI 通信与调试；(B) API 变更同步：按序跨三仓库更新 plugin-typings、mastergo-plugin-docs、master-internal-plugins E2E 单测。
-version: 0.10.1
+version: 0.10.2
 ---
 
 # MasterGo 插件开发与 API 维护
@@ -12,6 +12,7 @@ version: 0.10.1
 
 - **场景 A：开发 MasterGo 插件**（新建项目 / 查 mg API / 节点类型 / 自动布局 / 组件 / 样式 / DevMode 代码生成 / 调试 / 最佳实践）→ 见下方「# MasterGo 插件开发助手」
 - **场景 B：插件 API 变更同步**（API 新增/修改/废弃 → 同步 typings 类型发布 + 开发者文档 + E2E 单测）→ 先读独立 skill **`mastergo-plugin-api`**（发版顺序、e2e 硬约束、必测五条在那里维护），再回到下方「# MasterGo 插件 API 更新全流程」查整体流程
+- **场景 C：插件运行期错误日志与上报**（插件报错查不到日志 / 要加错误上报 / `plugin_runtime_error` 字段与 Kibana 查询）→ 读独立 skill **`mastergo-plugin-error-logs`**
 
 > 辅助资料：`assets/`（main.ts / manifest.json / ui.html 模板）、`references/`（api-quick-reference / common-patterns / development-guide / node-types）按需读取。
 

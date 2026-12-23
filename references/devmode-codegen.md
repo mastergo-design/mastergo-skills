@@ -510,4 +510,17 @@ frameA.reactions = [{
 - `apps/web/src/manager/plugin/apiConfig/scene.ts` — `attachedConnectors`（`22`，只读）；`reactions` 需新增条目
 - `apps/web/src/manager/plugin/typesForPlugin.ts` — `ConnectorEndpoint` / `Reaction` / `Navigation`（`607`）
 - `apps/web/src/manager/plugin/typesForCpp.ts` — `CppConnectorEndPoint` / `ConnectorMagnet`
+### 已知引擎缺陷（SetFrameInteraction / 2046，2026-12-19 补）
+
+**这两类现象不是插件用法问题，是引擎行为**——别在前端「修」（根因归属纪律，2026-12-01）。
+
+| | `Add`（type=0） | `Update`（type=1） |
+|---|---|---|
+| 现象 | **忽略 `trigger.type`**，按数组下标填充；**丢弃 `delay`**；`transition` 两路径恒 0 | 带 `index` 可正确写 `type=4`（UI 手工改事件类型生效）；**`index` 缺失/非法时引擎静默返回、不报错** |
+| 归属 | **C++ 引擎** | C++（index 语义） |
+| 规避 | 要设非 0 type 的事件，走 `Update`（带 `index`）而不是 `Add` | 必须传合法 `index`；**回读校验**（静默失败不会抛错） |
+
+- 修复影响面小：dev/master 无「Add 非 0 type」调用方。复现脚本在 oncall wiki（14205/2046 排查单）。
+- 觉得「改事件类型不生效」时先回读 `reactions`：是 `Add` 路径 → 引擎忽略；是 `Update` 缺 `index` → 静默失败。
+
 <!-- public:drop-end -->
